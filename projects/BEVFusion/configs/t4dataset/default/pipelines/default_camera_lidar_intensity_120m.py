@@ -58,7 +58,7 @@ train_pipeline = [
         final_dim=image_size,
         resize_lim=[0.29, 0.35],
         bot_pct_lim=[0.0, 0.0],
-        rot_lim=[-5.4, 5.4],
+        rot_lim=[0.0, 0.0],
         rand_flip=True,
         is_train=True,
     ),
@@ -71,6 +71,7 @@ train_pipeline = [
     dict(type="BEVFusionRandomFlip3D"),
     dict(type="PointsRangeFilter", point_cloud_range=point_cloud_range),
     dict(type="ObjectRangeFilter", point_cloud_range=point_cloud_range),
+    dict(type="BEVFusionRemoveLiDARPoints"),
     dict(
         type="ObjectNameFilter",
         classes=[
@@ -138,7 +139,7 @@ test_pipeline = [
         pad_empty_sweeps=True,
         remove_close=True,
         backend_args=backend_args,
-        test_mode=True,
+        test_mode=False,
     ),
     dict(
         type="ImageAug3D",
