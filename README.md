@@ -1,5 +1,9 @@
 # ML pipeline for Autoware (a.k.a. AWML)
 
+> [!WARNING]
+> **This repository has been archived and is no longer maintained.**
+> Development has moved to [tier4/autoware-ml](https://github.com/tier4/autoware-ml). Please use that repository instead.
+
 |        | URL                              |
 | ------ | -------------------------------- |
 | Github | https://github.com/tier4/AWML    |
